@@ -98,29 +98,34 @@ GRANT APPLICATION ROLE SNOWFLAKE.EVENTS_VIEWER TO ROLE DCM_DEVELOPER;
 -- it the first plan fails "must have MODIFY LOG EVENT LEVEL granted on ACCOUNT".
 GRANT MODIFY LOG EVENT LEVEL ON ACCOUNT TO ROLE DCM_DEVELOPER;
 
+-- Git-backed Snowsight Workspaces: allow DCM_DEVELOPER to use existing GitHub integrations.
+GRANT USAGE ON INTEGRATION GITHUB_ALL TO ROLE DCM_DEVELOPER;
+GRANT USAGE ON INTEGRATION SNOWFLAKE_LABS_GIT_API_INTEGRATION TO ROLE DCM_DEVELOPER;
+
 ----------------------------------------------------------------------
 -- 4. Series container
 --
--- DCM_DEMO.PROJECTS holds the project object of every guide in the series.
+-- DCM_DEMO_ADMIN.PROJECTS holds the project objects for this demo.
 -- A project cannot define the database or schema it lives in.
 ----------------------------------------------------------------------
-CREATE DATABASE IF NOT EXISTS DCM_DEMO
+CREATE DATABASE IF NOT EXISTS DCM_DEMO_ADMIN
     COMMENT = 'Holds the DCM Project objects of the DCM Projects quickstarts';
-CREATE SCHEMA IF NOT EXISTS DCM_DEMO.PROJECTS
+CREATE SCHEMA IF NOT EXISTS DCM_DEMO_ADMIN.PROJECTS
     COMMENT = 'DCM Project objects of the DCM Projects quickstarts';
-GRANT USAGE ON DATABASE DCM_DEMO TO ROLE DCM_DEVELOPER;
-GRANT USAGE ON SCHEMA DCM_DEMO.PROJECTS TO ROLE DCM_DEVELOPER;
-GRANT CREATE DCM PROJECT ON SCHEMA DCM_DEMO.PROJECTS TO ROLE DCM_DEVELOPER;
+GRANT USAGE ON DATABASE DCM_DEMO_ADMIN TO ROLE DCM_DEVELOPER;
+GRANT USAGE ON SCHEMA DCM_DEMO_ADMIN.PROJECTS TO ROLE DCM_DEVELOPER;
+GRANT CREATE DCM PROJECT ON SCHEMA DCM_DEMO_ADMIN.PROJECTS TO ROLE DCM_DEVELOPER;
 
 ----------------------------------------------------------------------
--- 5. Project object
+-- 5. Project objects
 --
--- The only section that differs between guides: the name is the project_name
--- of the DCM_DEV target in this guide's manifest.yml.
+-- Names match project_name for DCM_DEV and DCM_PROD_US in manifest.yml.
 ----------------------------------------------------------------------
 USE ROLE DCM_DEVELOPER;
-CREATE DCM PROJECT IF NOT EXISTS DCM_DEMO.PROJECTS.DCM_PROJECT_DEV
+CREATE DCM PROJECT IF NOT EXISTS DCM_DEMO_ADMIN.PROJECTS.DCM_QUICK_DEMO_DEV
     COMMENT = 'DEV project of the Get Started with Snowflake DCM Projects quickstart';
+CREATE DCM PROJECT IF NOT EXISTS DCM_DEMO_ADMIN.PROJECTS.DCM_QUICK_DEMO_PROD
+    COMMENT = 'PROD project of the Get Started with Snowflake DCM Projects quickstart';
 
 ----------------------------------------------------------------------
 -- 6. Values for the manifest

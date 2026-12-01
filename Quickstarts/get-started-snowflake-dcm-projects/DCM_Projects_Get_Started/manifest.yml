@@ -8,21 +8,21 @@ default_target: DCM_DEV
 
 targets:
   DCM_DEV:
-    account_identifier: MYORG-MY_DEV_ACCOUNT        # update to your account names
-    project_name: DCM_DEMO.PROJECTS.DCM_PROJECT_DEV
+    account_identifier: SFSENORTHAMERICA-DEMO_JDEMLOW
+    project_name: DCM_DEMO_ADMIN.PROJECTS.DCM_QUICK_DEMO_DEV
     project_owner: DCM_DEVELOPER
     templating_config: DEV
     
   DCM_STAGE:
     account_identifier: MYORG-MY_STAGE_ACCOUNT      # update to your account names
-    project_name: DCM_DEMO.PROJECTS.DCM_PROJECT_STG
+    project_name: DCM_DEMO_ADMIN.PROJECTS.DCM_QUICK_DEMO_STG
     project_owner: DCM_STAGE_DEPLOYER
     templating_config: STAGE
     
   DCM_PROD_US:
-    account_identifier: MYORG-MY_ACCOUNT_US         # update to your account names
-    project_name: DCM_DEMO.PROJECTS.DCM_PROJECT_PROD
-    project_owner: DCM_PROD_DEPLOYER
+    account_identifier: SFSENORTHAMERICA-DEMO_JDEMLOW
+    project_name: DCM_DEMO_ADMIN.PROJECTS.DCM_QUICK_DEMO_PROD
+    project_owner: DCM_DEVELOPER
     templating_config: PROD
 
   DCM_PROD_EU:
@@ -88,7 +88,7 @@ templating:
     PROD:
       env_suffix: ""
       wh_size: "LARGE"
-      project_owner_role: "DCM_PROD_DEPLOYER" 
+      project_owner_role: "DCM_DEVELOPER" 
       teams:
         - name: "Marketing"
           data_retention_days: 1
